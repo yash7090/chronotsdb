@@ -113,7 +113,7 @@ int main()
     }
 
     // exhaustive sweep of every (starting offset, width) pair
-    // offset 0...63 bits of prefix, then n = 1...64 bits, then one trailing bit
+    // offset 0 to 63 bits of prefix, then n = 1 to 64 bits, then one trailing bit
     {
         for (int offset = 0; offset < 64; offset++)
         {
@@ -139,7 +139,7 @@ int main()
         }
     }
 
-    // random widths 1...64, 10,000 values, unmasked inputs
+    // random widths 1 to 64, 10,000 values, unmasked inputs
     {
         auto seed = time(0);
         std::mt19937_64 rng(seed);
