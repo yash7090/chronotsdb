@@ -50,15 +50,15 @@ The engine is built in layers, each using the one below it:
 
 •Solution: The encoder stores the first timestamp and the first gap as 64 raw bits each. For every later timestamp it stores only the change in gap, D = (t[i] - t[i-1]) - (t[i-1] - t[i-2]), which is almost always 0 on regular data. Each D is written with a prefix code:
 
-  •D = 0: prefix 0, no payload (1 bit)
+&emsp;&emsp;•D = 0: prefix 0, no payload (1 bit)
   
-  •D from -63 to 64: prefix 10, then D + 63 in 7 bits (9 bits)
+&emsp;&emsp;•D from -63 to 64: prefix 10, then D + 63 in 7 bits (9 bits)
   
-  •D from -255 to 256: prefix 110, then D + 255 in 9 bits (12 bits)
+&emsp;&emsp;•D from -255 to 256: prefix 110, then D + 255 in 9 bits (12 bits)
   
-  •D from -2047 to 2048: prefix 1110, then D + 2047 in 12 bits (16 bits)
+&emsp;&emsp;•D from -2047 to 2048: prefix 1110, then D + 2047 in 12 bits (16 bits)
   
-  •Anything else: prefix 1111, then D in 64 raw bits (68 bits)
+&emsp;&emsp;•Anything else: prefix 1111, then D in 64 raw bits (68 bits)
   
 
 •Bias: Adding a fixed bias makes every payload non-negative, so no sign extension is needed when decoding.
@@ -128,25 +128,25 @@ CODE STRUCTURE
 
 •tests/test_bitstream.cpp:
 
-    •Fields within one word, split across two words, and ending exactly on a word boundary
+&emsp;&emsp;•Fields within one word, split across two words, and ending exactly on a word boundary
   
-    •64-bit fields at the start and in the middle of a word
+&emsp;&emsp;•64-bit fields at the start and in the middle of a word
   
-    •Values with bits set above the requested width
+&emsp;&emsp;•Values with bits set above the requested width
   
-    •An exhaustive sweep of every starting offset (0 to 63) and width (1 to 64): 4,096 cases
+&emsp;&emsp;•An exhaustive sweep of every starting offset (0 to 63) and width (1 to 64): 4,096 cases
   
-    •10,000 random fields of random widths, and zero-width reads and writes
+&emsp;&emsp;•10,000 random fields of random widths, and zero-width reads and writes
   
 
 •tests/test_gorilla_ts.cpp:
 
-    •Empty input, one timestamp and two timestamps
+&emsp;&emsp;•Empty input, one timestamp and two timestamps
   
-    •Constant, slightly irregular and changing gaps
+&emsp;&emsp;•Constant, slightly irregular and changing gaps
   
-    •Values on both sides of every bucket boundary, and the 64-bit fallback
+&emsp;&emsp;•Values on both sides of every bucket boundary, and the 64-bit fallback
   
-    •Negative timestamps and gaps
+&emsp;&emsp;•Negative timestamps and gaps
   
-    •200 random sequences mixing constant gaps, small and medium variation and large jumps
+&emsp;&emsp;•200 random sequences mixing constant gaps, small and medium variation and large jumps
