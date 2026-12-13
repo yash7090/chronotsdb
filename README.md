@@ -149,4 +149,4 @@ CODE STRUCTURE
   
 &emsp;&emsp;•Negative timestamps and gaps
   
-&emsp;&emsp;•200 random sequences mixing constant gaps, small and medium variation and large jumps
+&emsp;&emsp;•100 random sequences mixing constant gaps, small and medium variation and large jumps
