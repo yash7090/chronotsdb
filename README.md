@@ -128,25 +128,25 @@ CODE STRUCTURE
 
 •tests/test_bitstream.cpp:
 
-  •Fields within one word, split across two words, and ending exactly on a word boundary
+    •Fields within one word, split across two words, and ending exactly on a word boundary
   
-  •64-bit fields at the start and in the middle of a word
+    •64-bit fields at the start and in the middle of a word
   
-  •Values with bits set above the requested width
+    •Values with bits set above the requested width
   
-  •An exhaustive sweep of every starting offset (0 to 63) and width (1 to 64): 4,096 cases
+    •An exhaustive sweep of every starting offset (0 to 63) and width (1 to 64): 4,096 cases
   
-  •10,000 random fields of random widths, and zero-width reads and writes
+    •10,000 random fields of random widths, and zero-width reads and writes
   
 
 •tests/test_gorilla_ts.cpp:
 
-  •Empty input, one timestamp and two timestamps
+    •Empty input, one timestamp and two timestamps
   
-  •Constant, slightly irregular and changing gaps
+    •Constant, slightly irregular and changing gaps
   
-  •Values on both sides of every bucket boundary, and the 64-bit fallback
+    •Values on both sides of every bucket boundary, and the 64-bit fallback
   
-  •Negative timestamps and gaps
+    •Negative timestamps and gaps
   
-  •200 random sequences mixing constant gaps, small and medium variation and large jumps
+    •200 random sequences mixing constant gaps, small and medium variation and large jumps
